@@ -17,7 +17,7 @@ Une plateforme d’apprentissage gamifiée avec des cours, des défis pratiques 
 
 ## À propos
 
-CyberDash est un projet d’apprentissage en cybersécurité qui combine des contenus pédagogiques et des défis pratiques. La progression est soutenue par des éléments de gamification : expérience (XP), badges et classement.
+CyberDash est un projet d’apprentissage en cybersécurité qui combine des contenus pédagogiques et des défis pratiques. La progression est soutenue par des éléments de gamification : expérience, badges, niveaux et classements.
 
 L’application comprend des espaces et des fonctionnalités destinés aux apprenants, aux formateurs et aux administrateurs.
 
@@ -27,6 +27,7 @@ L’application comprend des espaces et des fonctionnalités destinés aux appre
 - **Pratique :** défis organisés par catégories, sessions et soumissions de réponses.
 - **Progression :** suivi de l’expérience, récompenses sous forme de badges et classement.
 - **Gestion de la plateforme :** fonctionnalités dédiées aux apprenants, formateurs et administrateurs.
+- **Assistant IA :** aide intelligente via Mistral pour répondre aux questions et accompagner les apprenants.
 - **API sécurisée :** authentification par JWT et en-têtes de sécurité.
 
 ## Technologies
@@ -37,6 +38,7 @@ L’application comprend des espaces et des fonctionnalités destinés aux appre
 | API | Node.js, Express 5 |
 | Données | PostgreSQL, Knex.js |
 | Sécurité | JWT, bcrypt, Helmet |
+| IA | Mistral AI API |
 
 ## Démarrage rapide
 
@@ -55,7 +57,7 @@ cd CyberDash
 
 ### 2. Configurer et démarrer l’API
 
-Créez `backend/.env` avec les paramètres de votre base PostgreSQL et un secret JWT :
+Créez `backend/.env` avec les paramètres de votre base PostgreSQL, un secret JWT et votre clé Mistral :
 
 ```dotenv
 PORT=3000
@@ -65,6 +67,7 @@ DB_NAME=cyberdash
 DB_USER=postgres
 DB_PASSWORD=votre_mot_de_passe
 JWT_SECRET=remplacez_par_un_secret_long_et_aleatoire
+MISTRAL_API_KEY=votre_cle_mistral
 ```
 
 Les variables `EMAIL_USER` et `EMAIL_PASS` sont également lues par le backend si la configuration d’envoi d’e-mails est utilisée.
